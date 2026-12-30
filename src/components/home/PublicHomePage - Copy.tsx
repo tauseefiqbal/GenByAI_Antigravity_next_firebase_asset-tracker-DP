@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -87,13 +88,6 @@ const WORKFLOW_STEPS = [
     description:
       "Track depreciation health, log repair tickets, monitor lifecycle alerts, and export JSON snapshots whenever you need them.",
   },
-];
-
-const PREVIEW_CATEGORIES = [
-  { label: "Vehicles & Fleet", pct: 35, value: "$68.0k", color: "bg-indigo-500" },
-  { label: "Software Licenses", pct: 22, value: "$41.7k", color: "bg-violet-500" },
-  { label: "Servers & Infra", pct: 18, value: "$26.1k", color: "bg-emerald-500" },
-  { label: "Workstations & Laptops", pct: 25, value: "$31.9k", color: "bg-sky-500" },
 ];
 
 export function PublicHomePage() {
@@ -290,71 +284,16 @@ export function PublicHomePage() {
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    Total Book Value
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                    $148.6k
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                    78% retained
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    Tracked Assets
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                    18
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
-                    7 categories
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    Open Tickets
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                    2
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                    1 high priority
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/40">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Portfolio Allocation Snapshot
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-400">
-                    Sample workspace
-                  </span>
-                </div>
-                <div className="mt-3 space-y-2.5">
-                  {PREVIEW_CATEGORIES.map((item) => (
-                    <div key={item.label}>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-600 dark:text-slate-300">
-                          {item.label}
-                        </span>
-                        <span className="font-mono font-semibold text-slate-900 dark:text-white">
-                          {item.value}
-                        </span>
-                      </div>
-                      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-700/70">
-                        <div
-                          className={`h-full rounded-full ${item.color}`}
-                          style={{ width: `${item.pct * 2.4}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-4 overflow-hidden rounded-xl border border-slate-200/80 bg-[#090d16] dark:border-slate-800">
+                <Image
+                  src="/images/workspace-preview.png"
+                  alt="AssetPulse Workspace Preview — Executive Dashboard showing portfolio book value, category allocation, asset lifecycle status, department capital allocation, high-value assets, maintenance alerts, and recent activity"
+                  width={581}
+                  height={465}
+                  priority
+                  unoptimized
+                  className="block h-auto w-full"
+                />
               </div>
 
               <div className="mt-4 flex items-center justify-between rounded-xl border border-indigo-200/70 bg-indigo-50/70 px-3.5 py-2.5 text-xs text-indigo-800 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-300">
